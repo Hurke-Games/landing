@@ -21,11 +21,25 @@ export interface GameItem {
   releaseYear: string;
   platforms: string[];
   controls: string;
+  note?: string;
   image: string;
   isCustom?: boolean;
 }
 
 export const INITIAL_GAMES: GameItem[] = [
+  {
+    id: 'insomnia-simulator',
+    title: 'Insomnia Simulator',
+    url: 'https://hurke-games.github.io/Insomnia-Simulator/',
+    tagline: '5-Night Sleeplessness Survival & Fever-Dream Mini-Game Sim',
+    description: 'Survive 5 restless nights from 11 PM to dawn balancing Exhaustion, Mental Noise, Comfort, and Readiness while navigating intrusive distractions and Night 5 fever-dream bosses.',
+    detailedDescription: 'A 5-night psychological sleep survival simulator where every night drags on from 11:00 PM to 6:30 AM. Roam your bedroom to read books, fall down desktop PC rabbit holes, flip your pillow, rotate the duvet, count sheep, check your red alarm clock, manage your paycheck, and battle chaotic Night 5 boss sequences before morning.',
+    genre: 'Sleep Survival Sim',
+    releaseYear: '2026',
+    platforms: ['Desktop Browser', 'Keyboard & Mouse'],
+    controls: 'A / D or Arrows: Walk Room; E: Interact (Bed, PC, Bookshelf, Window, Nightstand); L: Lamp; SPACE: Sleep Minigames & Bosses; TAB: Thought Log; Esc: Close',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/image_71f902d9.png`,
+  },
   {
     id: 'square-eel-stapler',
     title: 'Square Eel Stapler',
@@ -50,6 +64,7 @@ export const INITIAL_GAMES: GameItem[] = [
     releaseYear: '2026',
     platforms: ['Desktop Browser', 'Keyboard & Mouse', 'Mobile Web'],
     controls: 'A / D: Walk Street; W / S / Click: Crosswalk; E: Enter Building; Q / R: Turn 90° Corner; Dock buttons for Quick-Build & City Map',
+    note: 'Heads up: This is a big build for the browser, so it may take a little time to load—try hitting F5 if it doesn’t load right away (it works, I swear!). Also, the Police Chief role is still particularly in progress.',
     image: `${import.meta.env.BASE_URL}assets/aistudio/image_9c47d3eb.png`,
   },
   {
@@ -167,7 +182,7 @@ export function generateGameCardHtml(game: GameItem): string {
     <p class="card-desc">${game.description}</p>
     <div class="card-controls">
       <strong>Controls:</strong> ${game.controls}
-    </div>
+    </div>${game.note ? `\n    <div class="card-controls" style="border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.08);">\n      <strong style="color: #fbbf24;">Note:</strong> ${game.note}\n    </div>` : ''}
     <div class="card-actions">
       <a href="${game.url}" target="_blank" rel="noopener noreferrer" class="btn-play">
         Play ${game.title} &rarr;
@@ -189,7 +204,7 @@ export function generateFullStandaloneHtml(games: GameItem[]): string {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hurke Games | Indie Web Games Studio</title>
-  <meta name="description" content="Explore browser games by Hurke Games including Square Eel Stapler, Mr. Mayor 2.0, Pixel Arena: Mud & Glory, Mr. Mayor, Zombie Survivor, Tank Wars, Fleet Command, Poop Fly, and Galactic Clash.">
+  <meta name="description" content="Explore browser games by Hurke Games including Insomnia Simulator, Square Eel Stapler, Mr. Mayor 2.0, Pixel Arena: Mud & Glory, Mr. Mayor, Zombie Survivor, Tank Wars, Fleet Command, Poop Fly, and Galactic Clash.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">

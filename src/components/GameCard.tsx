@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, Play, Trash2, HelpCircle } from 'lucide-react';
+import { ExternalLink, Play, Trash2, HelpCircle, Info } from 'lucide-react';
 import { GameItem } from '../data/games';
 
 interface GameCardProps {
@@ -92,6 +92,17 @@ export const GameCard: React.FC<GameCardProps> = ({
           </div>
           <p className="text-neutral-300 leading-snug">{game.controls}</p>
         </div>
+
+        {/* Optional Developer / Loading Note */}
+        {game.note && (
+          <div className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-100/90">
+            <div className="flex items-center gap-1.5 text-amber-300 font-semibold mb-1">
+              <Info className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+              <span className="font-mono text-[11px] uppercase tracking-wide">Dev Note</span>
+            </div>
+            <p className="leading-snug">{game.note}</p>
+          </div>
+        )}
 
         {/* Card Footer Actions */}
         <div className="mt-6 flex items-center gap-2 pt-2 border-t border-neutral-800/60">

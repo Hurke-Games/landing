@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Play, Sparkles, Crosshair, Compass, Shield, Zap, Radio, Map, Activity, Hammer, Landmark, Briefcase, Scale, Swords, Flame, ShoppingBag, Building2, Navigation, Anchor, Gift } from 'lucide-react';
+import { ExternalLink, Play, Sparkles, Crosshair, Compass, Shield, Zap, Radio, Map, Activity, Hammer, Landmark, Briefcase, Scale, Swords, Flame, ShoppingBag, Building2, Navigation, Anchor, Gift, Moon, AlarmClock, Info } from 'lucide-react';
 import { GameItem } from '../data/games';
 
 interface GameDeepDiveProps {
@@ -11,6 +11,7 @@ export const GameDeepDive: React.FC<GameDeepDiveProps> = ({
   games,
   onPlayGame,
 }) => {
+  const insomniaSimulator = games.find((g) => g.id === 'insomnia-simulator');
   const squareEelStapler = games.find((g) => g.id === 'square-eel-stapler');
   const mrMayor2 = games.find((g) => g.id === 'mr-mayor-2');
   const pixelArena = games.find((g) => g.id === 'pixel-arena-mud-and-glory');
@@ -42,11 +43,88 @@ export const GameDeepDive: React.FC<GameDeepDiveProps> = ({
         {/* Featured Breakdowns Grid */}
         <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-          {/* Game 1: Square Eel Stapler */}
+          {/* Game 1: Insomnia Simulator */}
           <div className="flex flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 sm:p-7 backdrop-blur-sm">
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-3">
-                <span className="text-fuchsia-400 font-semibold">01. PROCEDURAL 2D ARCADE</span>
+                <span className="text-indigo-400 font-semibold">01. SLEEP SURVIVAL SIM</span>
+                <span>GITHUB PAGES</span>
+              </div>
+              
+              <h3 className="font-heading text-2xl font-bold text-white">
+                Insomnia Simulator
+              </h3>
+              
+              <p className="mt-2 text-sm text-neutral-300 leading-relaxed">
+                Make it through 5 sleepless nights from 11:00 PM to dawn while balancing Exhaustion, Mental Noise, Comfort, and Readiness across branching endings.
+              </p>
+
+              {/* Core Mechanics List */}
+              <div className="mt-6 space-y-3">
+                <div className="flex items-start gap-3 text-xs text-neutral-300">
+                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                    <Moon className="h-3.5 w-3.5" />
+                  </div>
+                  <div>
+                    <strong className="text-white block font-medium">4-Meter Sleep Balancing:</strong>
+                    Track Exhaustion (E), Noise (M), Comfort (C), and Readiness (S) as you flip pillows [F], rotate duvets [R], count sheep, and watch the Chair.
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 text-xs text-neutral-300">
+                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                    <AlarmClock className="h-3.5 w-3.5" />
+                  </div>
+                  <div>
+                    <strong className="text-white block font-medium">Bookshelf, Desktop PC & Thought Log:</strong>
+                    Read lore-packed books, fall into Shopizon or rabbit holes on your PC, inspect your nightstand clock, and log intrusive thoughts [TAB].
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 text-xs text-neutral-300">
+                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                    <Zap className="h-3.5 w-3.5" />
+                  </div>
+                  <div>
+                    <strong className="text-white block font-medium">Night 5 Fever-Dream Bosses:</strong>
+                    Survive surreal boss encounters—from highway car-wrecking bat sequences to Dream Kombat showdowns—to protect your paycheck and uncover endings.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-neutral-800/80 flex flex-col gap-3">
+              <span className="font-mono text-xs text-neutral-400">
+                Desktop Browser & Keyboard / Mouse
+              </span>
+              {insomniaSimulator && (
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => onPlayGame(insomniaSimulator)}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-neutral-700 bg-neutral-800 px-3 py-1.5 text-xs font-semibold text-neutral-200 hover:text-white hover:border-neutral-600 transition-colors"
+                  >
+                    <Play className="h-3 w-3 text-amber-400 fill-current" />
+                    <span>Play</span>
+                  </button>
+                  <a
+                    href={insomniaSimulator.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-amber-400 px-3.5 py-1.5 text-xs font-bold text-neutral-950 hover:bg-amber-300 transition-colors"
+                  >
+                    <span>Launch</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Game 2: Square Eel Stapler */}
+          <div className="flex flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 sm:p-7 backdrop-blur-sm">
+            <div>
+              <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-3">
+                <span className="text-fuchsia-400 font-semibold">02. PROCEDURAL 2D ARCADE</span>
                 <span>GITHUB PAGES</span>
               </div>
               
@@ -119,11 +197,11 @@ export const GameDeepDive: React.FC<GameDeepDiveProps> = ({
             </div>
           </div>
 
-          {/* Game 2: Mr. Mayor 2.0 */}
+          {/* Game 3: Mr. Mayor 2.0 */}
           <div className="flex flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 sm:p-7 backdrop-blur-sm">
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-3">
-                <span className="text-sky-400 font-semibold">02. STREET & CITY BUILDER 2.0</span>
+                <span className="text-sky-400 font-semibold">03. STREET & CITY BUILDER 2.0</span>
                 <span>GITHUB PAGES</span>
               </div>
               
@@ -166,6 +244,14 @@ export const GameDeepDive: React.FC<GameDeepDiveProps> = ({
                     Quick-build street lots with the dock hammer, open the isometric city planner, switch day/night lighting, or toggle Moonwalk Mode.
                   </div>
                 </div>
+
+                <div className="flex items-start gap-3 text-xs text-amber-100/90 rounded-lg border border-amber-500/30 bg-amber-500/10 p-2.5">
+                  <Info className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="text-amber-300 block font-medium">Loading & WIP Note:</strong>
+                    It&apos;s a bit big for the browser and may take a moment to load—hit F5 if it stalls (it works, I swear!). Police Chief mode is also still particularly in progress.
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -196,11 +282,11 @@ export const GameDeepDive: React.FC<GameDeepDiveProps> = ({
             </div>
           </div>
 
-          {/* Game 3: Pixel Arena: Mud & Glory */}
+          {/* Game 4: Pixel Arena: Mud & Glory */}
           <div className="flex flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 sm:p-7 backdrop-blur-sm">
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-3">
-                <span className="text-orange-400 font-semibold">03. ARENA FIGHTER RPG</span>
+                <span className="text-orange-400 font-semibold">04. ARENA FIGHTER RPG</span>
                 <span>GITHUB PAGES</span>
               </div>
               
@@ -273,11 +359,11 @@ export const GameDeepDive: React.FC<GameDeepDiveProps> = ({
             </div>
           </div>
 
-          {/* Game 4: Mr. Mayor */}
+          {/* Game 5: Mr. Mayor */}
           <div className="flex flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 sm:p-7 backdrop-blur-sm">
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-3">
-                <span className="text-amber-300 font-semibold">04. POLITICAL CITY POWER SIM</span>
+                <span className="text-amber-300 font-semibold">05. POLITICAL CITY POWER SIM</span>
                 <span>GITHUB PAGES</span>
               </div>
               
@@ -350,11 +436,11 @@ export const GameDeepDive: React.FC<GameDeepDiveProps> = ({
             </div>
           </div>
 
-          {/* Game 5: Zombie Survivor */}
+          {/* Game 6: Zombie Survivor */}
           <div className="flex flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 sm:p-7 backdrop-blur-sm">
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-3">
-                <span className="text-red-400 font-semibold">05. TACTICAL SURVIVAL SIM</span>
+                <span className="text-red-400 font-semibold">06. TACTICAL SURVIVAL SIM</span>
                 <span>GITHUB PAGES</span>
               </div>
               
@@ -427,11 +513,11 @@ export const GameDeepDive: React.FC<GameDeepDiveProps> = ({
             </div>
           </div>
 
-          {/* Game 6: Tank Wars */}
+          {/* Game 7: Tank Wars */}
           <div className="flex flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 sm:p-7 backdrop-blur-sm">
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-3">
-                <span className="text-emerald-400 font-semibold">06. 32-BIT TURN-BASED TACTICS</span>
+                <span className="text-emerald-400 font-semibold">07. 32-BIT TURN-BASED TACTICS</span>
                 <span>GITHUB PAGES</span>
               </div>
               
@@ -504,11 +590,11 @@ export const GameDeepDive: React.FC<GameDeepDiveProps> = ({
             </div>
           </div>
 
-          {/* Game 7: Fleet Command */}
+          {/* Game 8: Fleet Command */}
           <div className="flex flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 sm:p-7 backdrop-blur-sm">
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-3">
-                <span className="text-cyan-400 font-semibold">07. TACTICAL REAL-TIME RTS</span>
+                <span className="text-cyan-400 font-semibold">08. TACTICAL REAL-TIME RTS</span>
                 <span>GITHUB PAGES</span>
               </div>
               
@@ -581,11 +667,11 @@ export const GameDeepDive: React.FC<GameDeepDiveProps> = ({
             </div>
           </div>
 
-          {/* Game 8: Galactic Clash */}
+          {/* Game 9: Galactic Clash */}
           <div className="flex flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 sm:p-7 backdrop-blur-sm">
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-3">
-                <span className="text-amber-400 font-semibold">08. 4X TACTICAL SPACE</span>
+                <span className="text-amber-400 font-semibold">09. 4X TACTICAL SPACE</span>
                 <span>GITHUB PAGES</span>
               </div>
               
@@ -658,11 +744,11 @@ export const GameDeepDive: React.FC<GameDeepDiveProps> = ({
             </div>
           </div>
 
-          {/* Game 9: Poop Fly */}
+          {/* Game 10: Poop Fly */}
           <div className="flex flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 sm:p-7 backdrop-blur-sm">
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-3">
-                <span className="text-amber-400 font-semibold">09. SIDE-SCROLLING SURVIVAL</span>
+                <span className="text-amber-400 font-semibold">10. SIDE-SCROLLING SURVIVAL</span>
                 <span>GITHUB PAGES</span>
               </div>
               
